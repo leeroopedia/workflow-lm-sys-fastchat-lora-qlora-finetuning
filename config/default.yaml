@@ -1,0 +1,50 @@
+# Default configuration for LoRA/QLoRA fine-tuning
+#
+# Override these values via CLI arguments or by creating
+# a new YAML file in config/experiments/.
+
+# Model
+model:
+  name_or_path: "lmsys/vicuna-7b-v1.5"   # HuggingFace model ID or local path
+  max_length: 2048                         # Maximum sequence length
+  trust_remote_code: false
+
+# Data
+data:
+  train_path: "data/dummy_conversation.json"   # Path to training data (ShareGPT JSON)
+  eval_path: null                              # Optional evaluation data path
+  lazy_preprocess: false                       # Lazy tokenization (lower memory, slower first epoch)
+
+# LoRA hyperparameters
+lora:
+  r: 8                                    # LoRA rank
+  alpha: 16                               # LoRA alpha scaling factor
+  dropout: 0.05                           # LoRA dropout
+  target_modules:                         # Linear layers to inject adapters into
+    - "q_proj"
+    - "v_proj"
+  bias: "none"                            # Bias training: "none", "all", or "lora_only"
+  q_lora: false                           # Enable 4-bit QLoRA quantization
+
+# Training
+training:
+  output_dir: "./checkpoints"
+  num_train_epochs: 3
+  per_device_train_batch_size: 2
+  per_device_eval_batch_size: 2
+  gradient_accumulation_steps: 1
+  learning_rate: 2.0e-5
+  weight_decay: 0.0
+  warmup_ratio: 0.03
+  lr_scheduler_type: "cosine"
+  fp16: true
+  bf16: false
+  gradient_checkpointing: true
+  save_strategy: "steps"
+  save_steps: 200
+  save_total_limit: 2
+  logging_steps: 1
+  eval_steps: 100
+  evaluation_strategy: "steps"
+  deepspeed: "config/deepspeed/zero2.json"
+  flash_attn: false

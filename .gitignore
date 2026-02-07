@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Training outputs
+checkpoints/
+outputs/
+runs/
+wandb/
+
+# Model weights
+*.bin
+*.safetensors
+*.pt
+*.pth
+
+# Data (keep sample data only)
+data/*.json
+!data/dummy_conversation.json
+
+# Logs
+*.log
+logs/
